@@ -42,9 +42,6 @@ directly — no need to build locally.
 
 ## Editing notes
 
-- **Commented-out lines in `src/main.tex` are intentional.** They hold alternate
-  phrasings and sections tailored to different audiences — keep them around rather than
-  deleting them.
 - The footer "Updated" date is derived automatically from the git commit date of
   `src/main.tex` (in US Eastern time), injected at build time via the `CV_UPDATED` env
   var (see the `Makefile` / workflow) — no manual bumping needed.
