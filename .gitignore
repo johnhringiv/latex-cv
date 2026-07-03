@@ -1,0 +1,16 @@
+# Build output
+build/
+
+# Stray TeX aux files (in case of non-Docker / in-tree runs)
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.toc
+*.nav
+*.snm
+*.vrb

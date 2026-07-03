@@ -1,0 +1,259 @@
+%% start of file `template.tex'.
+%% Copyright 2006-2013 Xavier Danaux (xdanaux@gmail.com).
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License version 1.3c,
+% available at http://www.latex-project.org/lppl/.
+
+\documentclass[11pt,letterpaper]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+% modern themes
+% \usepackage{xcolor}
+% NOTE: \moderncvcolor must come BEFORE \moderncvstyle. In current moderncv,
+% \moderncvstyle applies default colors that override a later \moderncvcolor,
+% leaving section rules black. (Older moderncv tolerated either order.)
+\moderncvcolor{blue}                                % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+\moderncvstyle{classic} % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+
+%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+
+\usepackage[none]{hyphenat}
+\usepackage{enumitem}
+
+%\usepackage{CJKutf8}                              % if you need to use CJK to typeset your resume in Chinese, Japanese or Korean
+
+% adjust the page margins
+\usepackage[scale=0.75]{geometry}
+%\setlength{\hintscolumnwidth}{3cm}                % if you want to change the width of the column with the dates
+%\setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+
+\usepackage{import}
+% \usepackage{fontawesome5}
+% \usepackage[scaled]{helvet}
+% \renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[sfdefault, light]{roboto}
+
+\newcommand{\bluesep}{\textcolor{blue}{ \textbar{} }}  % vertical bar in text mode, so it renders in Roboto (not math/CM)
+
+% Publication title: linked + medium weight (lighter than bold). Color comes
+% from the hyperref urlcolor (moderncv blue). #1 = URL, #2 = title text.
+\newcommand{\pubtitle}[2]{\href{#1}{\robotomedium #2}}
+
+
+% enumerate bib
+% \makeatletter
+% \renewcommand*{\bibliographyitemlabel}{\@biblabel{\arabic{enumiv}}}
+% \patchcmd{\thebibliography}
+% {\setlength{\labelwidth}{\hintscolumnwidth}}
+% {\setlength{\labelwidth}{0pt}}
+% {}
+% {}
+% \makeatother
+
+
+% personal data
+\name{John H.}{Ring IV{\color{firstnamecolor}, PhD}}  % ", PhD" in the lighter first-name shade
+% \title{Data Science Leader}
+%\title{Curriculum Vitae}                               % optional, remove / comment the line if not wanted
+\address{Essex Junction, VT 05452}{}{}
+\phone[mobile]{(716) 418--4142}                   % optional, remove / comment the line if not wanted
+\email{johnhringiv@gmail.com}                               % optional, remove / comment the line if not wanted
+\homepage{johnhringiv.com}                         % optional, remove / comment the line if not wanted
+\social[github]{johnhringiv}
+\social[linkedin]{johnhringiv}
+%\extrainfo{additional information}                 % optional, remove / comment the line if not wanted
+%\photo[64pt][0.4pt]{picture}                       % optional, remove / comment the line if not wanted; '64pt' is the height the picture must be resized to, 0.4pt is the thickness of the frame around it (put it to 0pt for no frame) and 'picture' is the name of the picture file
+\quote{Full-Stack Data Science Leader}                                 % optional, remove / comment the line if not wanted
+% todo use quote and refactor
+
+% to show numerical labels in the bibliography (default is to show no labels); only useful if you make citations in your resume
+%\makeatletter
+%\renewcommand*{\bibliographyitemlabel}{\@biblabel{\arabic{enumiv}}}
+%\makeatother
+%\renewcommand*{\bibliographyitemlabel}{[\arabic{enumiv}]}% CONSIDER REPLACING THE ABOVE BY THIS
+
+% bibliography with mutiple entries
+% \usepackage{multibib}
+% \newcites{work}{Working Papers}
+% \newcites{pub}{Peer-Reviewed Publications}
+% \cvupdated is injected at build time from the git commit date of this file
+% (see .latexmkrc / Makefile); falls back to the build date for a bare run.
+\providecommand{\cvupdated}{\today}
+\lfoot{\small\color{gray} Updated: \cvupdated}
+\usepackage{totpages}
+\rfoot{\small\color{gray} \thepage~of~\ref{TotPages}}
+
+% Tint external links (publications, thesis, WSJ) in the moderncv theme color.
+% moderncv loads hyperref at end-of-preamble, and `colorlinks` must be set at
+% hyperref load time (a later \hypersetup is too late), so we queue the options
+% here. Internal refs (footer page count) stay subdued via linkcolor.
+\PassOptionsToPackage{colorlinks=true, urlcolor=color1, linkcolor=color2}{hyperref}
+
+
+%----------------------------------------------------------------------------------
+%            content
+%----------------------------------------------------------------------------------
+\begin{document}
+%\begin{CJK*}{UTF8}{gbsn}                          % to typeset your resume in Chinese using CJK
+%-----       resume       ---------------------------------------------------------
+    % Keep the header contact/social links neutral grey; blue is reserved for
+    % body reference links (publications, thesis, WSJ). urlcolor (unlike
+    % colorlinks) can be switched mid-document.
+    \hypersetup{urlcolor=color2}
+    \makecvtitle
+    \hypersetup{urlcolor=color1}
+    \vspace*{-7mm}% tighten the airy gap under the title block to keep the MassMutual entry on page 1
+    \small{
+    % Principal Data Scientist leading Cybersecurity \& Enterprise Technology data science at MassMutual.
+    % Experienced in creating greenfield DS portfolios from ideation to integration into stakeholder workflows. 
+    % Built the company's first in-house ML models for security and fraud detection, outperforming vendor solutions. 
+    % Architect end-to-end solutions from data ingestion through real-time scoring to SIEM integration. 
+    % PhD in Computer Science with proven ability to identify and operationalize DS solutions at the intersection of business needs and technical capabilities. 
+    
+    Principal Data Scientist leading data science across Cybersecurity \& Enterprise Technology at MassMutual. Built the company's foundational in-house ML for threat and fraud detection, outperforming commercial tooling. Now lead its move to agentic AI -- defending the enterprise at machine speed and driving AI adoption across security operations and the SDLC. PhD computer scientist who takes greenfield data science from ideation to production, embedded in existing workflows and modernized when needed, avoiding the failure mode most AI projects fall into by recognizing it's people and process, more than tools, that drive impact.
+}\nopagebreak
+    \section{Experience}
+    
+    \cventry{March 2021 -- Present}{Data Science - Cybersecurity \& Enterprise Technology}{MassMutual}{Remote}{}{%
+    \textbf{Principal Data Scientist} (November 2025 -- Present)\\
+    \textbf{Lead Data Scientist} (March 2021 -- November 2025)}
+
+    % Bullets live OUTSIDE the cventry so this entry can break across pages:
+    % moderncv wraps the cventry description in an unbreakable minipage/tabular.
+    % leftmargin re-aligns the list under the main column to match the cventry look.
+    \vspace{-1mm}
+    {\small
+    \begin{itemize}[leftmargin=\dimexpr\hintscolumnwidth+\separatorcolumnwidth+2em\relax,itemsep=0pt,topsep=1pt]
+        \item Created CATCH (Cyber Anomaly Threat Capture Heuristics)
+            \begin{itemize}[itemsep=0pt,topsep=1pt]
+                \item To-date CATCH is involved in \textasciitilde{}40\% of detected true positives and is often the first or sole indicator of compromise
+                \item Became primary User and Entity Behavior Analytics tool at MM,  exceeding vendor capabilities while saving \$1.2M/year
+                \item Addresses key coverage gaps across the ATT\&K Framework and audit mitigations
+                % \item First in-house cyber security DS product at MM
+                % \item Fully integrated into the SIEM and analyst workflows
+            \end{itemize}
+        \item Lead SPARTA (Security Posture, Assessment, Remediation, Triage \& Analysis) -- MM's program to defend the enterprise at machine speed against AI-driven attacks
+            \begin{itemize}[itemsep=0pt,topsep=1pt]
+                \item Fuses holistic signal ingestion into data-driven classification of asset risk, importance, exposure, and vulnerability
+                \item Fully agentic AI zero-day discovery, surfacing code and configuration flaws that conventional SAST and cloud-security scanners miss
+                \item Autonomous patch pipeline: test, verify, deploy, and roll back
+            \end{itemize}
+        \item Lead the Agentic SOC initiative, replacing analysts' repetitive manual lookups with agentic flows that gather and summarize relevant context -- improving triage consistency and velocity today, with automated false-positive closure next
+        \item Led creation of FLAG (Fraud Anomaly Leads Generator)
+        \item Built and lead the Cybersecurity \& Fraud data science domain --- its portfolio and roadmap; offered the permanent leadership role but declined to relocate
+        % \item Construct team road-map, scoping, prioritizing, and assigning work-streams
+        \item AI Lead for enterprise SDLC modernization and MassMutual's GenAI Guild: drove the Claude Code rollout (training program, inner-source plugin repo, platform connectors, modernized SDLC standards) and LLM/agentic adoption
+        \item Solution Architect for MassMutual's in-house AI reference architecture; advise enterprise cloud and AI strategy and set MLOps and security standards
+        % \item Lead strategic data-platform and AI vendor assessments and authored MM's open-source software governance policy
+    \end{itemize}}
+    \vspace{2mm}
+    % \pagebreak
+    \cventry{June 2017 -- February 2021}{Modeling \& Simulation Department}{MITRE}{Burlington, VT}{}{
+    \textbf{Computational Finance Engineer} (May 2020 -- February 2021)\\
+    \textbf{Computer Science Graduate Fellow} (June 2017 -- May 2020)\\[0.5em]
+    \vspace{-5mm}
+    % Design computational finance research, author DARPA deliverables and scientific publications.
+    \begin{itemize}[leftmargin=2em,itemsep=0pt,topsep=1pt]
+        \item Develop metrics and software to quantify effects of geographic fragmentation on U.S. equities markets by analyzing petabytes of high-frequency financial data
+        \item Authored empirical studies of U.S. equities market microstructure which led to creation of a new DARPA program and \$2.6M SEC contract award to MITRE
+        \item Met with SEC Commissioner and advisors to discuss key research findings
+        % \item Received Trailblazer award for expanding MITRE's and DARPA's knowledge of financial markets
+    \end{itemize}
+}
+    \vspace{2mm}
+    % \cventry{July 2013 -- January 2017}{Software Engineering Intern}{Lord MicroStrain Sensing Systems}{Burlington, VT}{}{
+    %     Sole developer responsible for maintaining and extending the firmware of Lord Sensing’s Wireless Sensor Data Aggregator (WSDA) product line.
+    %     }
+    \cventry{2013 -- 2017}{Software Engineering Intern}{Lord MicroStrain Sensing Systems}{Burlington, VT}{}{
+        Embedded systems firmware development for WSDA product line
+    }
+
+    \section{Education}
+    \cventry{2018 -- 2021}{Ph.D. Computer Science }{University of Vermont}{Burlington, VT}{}{%
+        \vspace*{-0.3em}
+        \begin{itemize}[leftmargin=2em,itemsep=0pt,topsep=1pt]
+            \item Fully funded by UVM Center for Computer Security and Privacy
+            \item Co-founder of UVM -- MITRE Computational Finance Laboratory
+            \item Qualifying exams: Algorithms, Machine Learning, Differential Privacy, Compilers
+            \item Thesis: \href{https://dl.acm.org/doi/book/10.5555/AAI28416176}{Establishing behavioral baselines for computational systems: two case studies}
+            \item Research featured in \href{https://www.wsj.com/articles/brief-price-gaps-in-stocks-cost-investors-2-billion-a-year-11550152800}{Wall Street Journal}: ``Brief Price Gaps in Stocks Cost Investors \$2 Billion a Year'' (Feb 2019)
+        \end{itemize}
+    }
+
+    \vspace{2mm}
+    \cventry{2016 -- 2018}{M.S. Computer Science }{University of Vermont}{Burlington, VT}{}{%
+        \vspace*{-0.3em}
+        \begin{itemize}[leftmargin=2em,itemsep=0pt,topsep=1pt]
+            \item Fully funded graduate teaching fellowship; co-taught programming languages, and modeling complex systems
+            % \item Served as a peer mentor and tutor for foreign graduate students
+        \end{itemize}
+    }
+
+
+    \vspace{2mm}
+    \cventry{2012 -- 2015}{B.S. Computer Science}{University of Vermont}{Burlington, VT}{}{}
+        % \begin{itemize}[leftmargin=2em,itemsep=0pt,topsep=1pt]
+            % \item Teaching assistant for programming I and II
+            % \item Officer on the UVM Sailing Team
+        % \end{itemize}
+    % }
+
+    \section{Academic Publications}
+    % \subsection{Peer-Reviewed Publications}
+    \cvline{2022}{\pubtitle{https://www.usenix.org/conference/usenixsecurity22/presentation/stevens}{Efficient differentially private secure aggregation for federated learning}. USENIX Security}
+    \cvline{2022}{\pubtitle{https://onlinelibrary.wiley.com/doi/full/10.1155/2022/7109529}{Ecological and coevolutionary dynamics in modern markets yield nonstationarity in market efficiencies}. Complexity}
+    \cvline{2021}{\pubtitle{https://dl.acm.org/doi/10.1145/3461462}{Methods for host-based intrusion detection with deep learning} (lead). Digital Threats}
+    \cvline{2020}{\pubtitle{https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0226968}{Fragmentation and inefficiencies in US equity markets}. PLoS ONE}
+    \cvline{2020}{\pubtitle{https://link.springer.com/chapter/10.1007/978-3-030-38965-9_3}{Connected graphs with a given degree sequence} (lead). NetSci}
+    \cvline{2019}{\pubtitle{https://dl.acm.org/doi/10.1145/3319535.3363214}{Proof-carrying network code}. ACM CCS}
+
+    \section{Patent}
+    \cvline{2025}{\pubtitle{https://patents.google.com/patent/US12483574B1}{System and method of identifying malicious activity in a network}. US Patent 12,483,574 B1}
+    \newpage
+
+    \section{Notable Side Projects}
+    \cvline{}{\pubtitle{https://github.com/johnhringiv/NCC-Rust}{Not Completely C} --- a C compiler written in Rust that emits x86-64 machine code directly (full lexer-through-codegen pipeline, no external assembler)}
+    \cvline{}{\pubtitle{https://github.com/johnhringiv/gotflashes}{G.O.T. Flashes} --- web app for the International Lightning Class sailing community to log days and track awards; 108 users (Laravel, Livewire)}
+    \cvline{}{\pubtitle{https://johnhringiv.com/blog}{Technical blog} --- experiments and write-ups on agentic AI, compilers, systems, security, and self-hosted infrastructure}
+
+    % \section{Academic Publications}\label{sec:scholarly-works}
+    % \nocitepub{skalka2019proof, ring2020connected, tivnan2020fragmentation, ring2021dtrap, stevens, 2022complexity}
+    % \bibliographystylepub{plainyr}
+    % \bibliographypub{publications}
+    % \vspace{2mm}
+    % \nocitework{ring2019scaling}
+    % \bibliographystylework{plainyr}
+    % \bibliographywork{publications}
+    % \pagebreak
+%     \section{Media Coverage}
+% \cvline{}{Wall Street Journal: \href{https://www.wsj.com/articles/brief-price-gaps-in-stocks-cost-investors-2-billion-a-year-11550152800}{\emph{``Brief Price Gaps in Stocks Cost Investors \$2 Billion a Year''}} (Feb 2019)}
+% \cvline{}{UVM Today: \href{https://www.uvm.edu/uvmnews/news/uvm-enters-research-partnership-threat-stack-leading-cloud-based-cybersecurity-firm}{\emph{``UVM Enters Research Partnership with Threat Stack''}} (Dec 2019)}
+    
+    % \cvline{}{\emph{``Tiny Price Gaps Cost Investors Billions''}}
+    % \cvline{}{By Joshua Brown. UVM Today, January 22, 2020.}
+
+    % list ----------------------------------------------------------------------------------------------------------------------
+    \section{Technical Summary}
+    % Identifying stakeholder needs and bringing Data Science products from ideation to production
+    \begin{itemize}[label={}, leftmargin=0em]
+    \item \textbf{Domain Expertise:} Cybersecurity \& threat detection \bluesep Fraud detection \& prevention \bluesep User and entity behavior analytics (UEBA) \bluesep Financial market microstructure
+
+    \item \textbf{Generative \& Agentic AI:} Agentic \& multi-agent systems \bluesep LLM application development (RAG, tool use) \bluesep LLM evaluation \& benchmarking (LLM-as-judge) \bluesep Local/open-weight inference \& quantization (llama.cpp, Ollama) \bluesep Agentic coding (Claude Code)
+
+    \item \textbf{ML \& Analytics:} Real-time streaming analytics \bluesep Production anomaly-detection \& fraud ML \bluesep Deep learning for security \bluesep Model deployment \& monitoring at scale
+
+    \item \textbf{Engineering \& Infrastructure:} Python (NumPy, SciPy, Pandas, Polars) \bluesep Rust \bluesep AWS Cloud Architecture \bluesep Docker \bluesep Kafka \bluesep Enterprise MLOps \bluesep PostgreSQL \bluesep DuckDB \bluesep vector stores \bluesep SIEM (SumoLogic) \bluesep Linux
+
+    \item \textbf{Leadership \& Strategy:} Team building \& mentorship \bluesep Enterprise AI/ML adoption \bluesep Roadmap \& vendor strategy \bluesep Aligning data science to business outcomes
+    \end{itemize}
+
+    \section{Interests}
+    \cvline{}{Competitive sailing --- race in the International Lightning Class World \& North American Championships \bluesep Woodworking \bluesep Photography}
+
+%-----       letter       ---------------------------------------------------------
+
+\end{document}
+
+
+%% end of file `template.tex'.

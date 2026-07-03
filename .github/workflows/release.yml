@@ -1,0 +1,62 @@
+name: Build CV
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/**
+      - Dockerfile
+      - .latexmkrc
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # full history so we can read main.tex's commit date
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build TeX image (cached)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: cv-builder:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Compile CV
+        run: |
+          CV_UPDATED=$(TZ=America/New_York git log -1 --date=format-local:'%B %-d, %Y' --format=%cd -- src/main.tex)
+          docker run --rm -e CV_UPDATED="$CV_UPDATED" -v "$PWD:/cv" -w /cv cv-builder:latest \
+            latexmk -pdf src/main.tex
+          cp build/main.pdf John_Ring_CV.pdf
+
+      # Move the `latest` tag to this commit so the auto-generated "Source code"
+      # archives track the current source (otherwise they stay frozen at the
+      # commit where the tag was first created). Tag pushes don't match this
+      # workflow's branch filter, so this won't re-trigger a build.
+      - name: Move latest tag to this commit
+        run: |
+          git tag -f latest "$GITHUB_SHA"
+          git push -f origin refs/tags/latest
+
+      - name: Publish rolling "latest" release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest
+          name: Latest CV
+          prerelease: true
+          files: John_Ring_CV.pdf
+          body: |
+            Automatically built from `${{ github.sha }}`.
+            Download `John_Ring_CV.pdf` below.
